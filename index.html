@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101b2d" />
+  <meta name="description" content="An interactive Tower of Hanoi challenge teaching stacks, LIFO, recursion, and algorithmic complexity." />
+  <title>Tower of Hanoi — The 20-Minute Challenge</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Tower of Hanoi home">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span><strong>DSA LAB</strong><small>Interactive learning</small></span>
+      </a>
+      <div class="topbar-right">
+        <div class="timer-card" id="timer-card" aria-live="polite">
+          <span class="timer-label">CHALLENGE TIME</span>
+          <strong id="timer-display">20:00</strong>
+          <span id="timer-state" class="timer-state">Not started</span>
+        </div>
+        <button class="button button-primary start-button" id="start-button" type="button">Start Challenge <span aria-hidden="true">→</span></button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero-row">
+        <div>
+          <div class="eyebrow"><span class="live-dot"></span> DATA STRUCTURES &amp; ALGORITHMS</div>
+          <h1>Tower of Hanoi <span class="title-accent">20-Minute Challenge</span></h1>
+          <p class="hero-copy">Move every disk from Peg A to Peg C. One disk at a time. Never place a larger disk on a smaller one.</p>
+        </div>
+        <div class="hero-badge"><span class="badge-icon">⌘</span><span><strong>Think recursively.</strong><small>Move deliberately. Learn by doing.</small></span></div>
+      </section>
+
+      <div id="timer-alert" class="timer-alert" role="status" aria-live="assertive" hidden></div>
+      <div id="status-message" class="status-message" role="status" aria-live="polite">
+        <span class="status-icon">●</span><span id="status-text">Choose a difficulty, then start the challenge when you are ready.</span>
+      </div>
+
+      <section class="main-grid" aria-label="Game and session dashboard">
+        <section class="panel game-panel">
+          <div class="panel-heading game-heading">
+            <div>
+              <div class="section-kicker">THE PUZZLE</div>
+              <h2>Move the disks</h2>
+            </div>
+            <div class="difficulty-control" role="group" aria-label="Choose disk difficulty">
+              <button type="button" class="difficulty-button active" data-difficulty="3" aria-pressed="true">3 disks</button>
+              <button type="button" class="difficulty-button" data-difficulty="4" aria-pressed="false">4 disks</button>
+              <button type="button" class="difficulty-button" data-difficulty="5" aria-pressed="false">5 disks</button>
+            </div>
+          </div>
+
+          <div class="board-instructions">
+            <span class="instruction-dot"></span>
+            <span id="board-instruction-text">Select a source peg, then select a destination peg.</span>
+          </div>
+
+          <div class="peg-stage" id="game-board" aria-label="Tower of Hanoi game board">
+            <button class="peg-column" type="button" data-peg="0" aria-label="Peg A, Source" aria-pressed="false">
+              <span class="peg-role">SOURCE</span>
+              <span class="peg-visual"><span class="peg-rod"></span><span class="disk-stack" id="game-stack-0"></span></span>
+              <span class="peg-base"></span>
+              <span class="peg-name">Peg A</span>
+            </button>
+            <button class="peg-column" type="button" data-peg="1" aria-label="Peg B, Spare" aria-pressed="false">
+              <span class="peg-role">SPARE</span>
+              <span class="peg-visual"><span class="peg-rod"></span><span class="disk-stack" id="game-stack-1"></span></span>
+              <span class="peg-base"></span>
+              <span class="peg-name">Peg B</span>
+            </button>
+            <button class="peg-column" type="button" data-peg="2" aria-label="Peg C, Target" aria-pressed="false">
+              <span class="peg-role">TARGET</span>
+              <span class="peg-visual"><span class="peg-rod"></span><span class="disk-stack" id="game-stack-2"></span></span>
+              <span class="peg-base"></span>
+              <span class="peg-name">Peg C</span>
+            </button>
+          </div>
+
+          <div class="game-metrics">
+            <div class="metric-box"><span>YOUR MOVES</span><strong id="move-count">0</strong><small>Valid moves this puzzle</small></div>
+            <div class="metric-box metric-highlight"><span>MINIMUM MOVES</span><strong id="minimum-count">7</strong><small id="move-gap">7 moves to solve optimally</small></div>
+            <div class="metric-box"><span>PUZZLE PROGRESS</span><strong id="progress-percent">0%</strong><div class="progress-track"><span id="progress-bar"></span></div></div>
+          </div>
+
+          <div class="game-controls">
+            <button class="button button-accent" id="hint-button" type="button" disabled><span aria-hidden="true">✦</span> Hint <span class="button-subtext" id="hint-cost">0 used</span></button>
+            <button class="button button-secondary" id="undo-button" type="button" disabled><span aria-hidden="true">↶</span> Undo</button>
+            <button class="button button-ghost" id="restart-button" type="button"><span aria-hidden="true">⟳</span> Restart puzzle</button>
+          </div>
+          <div id="completion-banner" class="completion-banner" hidden>
+            <div><strong id="completion-title">Puzzle completed!</strong><p id="completion-copy">You solved the puzzle.</p></div>
+            <button class="button button-primary" id="next-level-button" type="button" hidden>Next level →</button>
+          </div>
+        </section>
+
+        <aside class="side-column">
+          <section class="panel session-panel">
+            <div class="panel-heading compact-heading"><div><div class="section-kicker">YOUR SESSION</div><h2>Challenge stats</h2></div><span class="session-chip" id="session-chip">READY</span></div>
+            <div class="session-stats">
+              <div><strong id="puzzles-completed">0</strong><span>Puzzles completed</span></div>
+              <div><strong id="total-moves">0</strong><span>Total moves executed</span></div>
+              <div><strong id="total-hints">0</strong><span>Hints utilized</span></div>
+            </div>
+            <div class="cleared-levels"><span>LEVELS CLEARED</span><div id="cleared-level-list" class="level-pills"><span class="level-empty">No levels cleared yet</span></div></div>
+          </section>
+
+          <section class="panel history-panel">
+            <div class="panel-heading compact-heading"><div><div class="section-kicker">MOVE TRACKER</div><h2>Activity log</h2></div><span class="log-count" id="log-count">0 events</span></div>
+            <ol id="move-history" class="history-list"><li class="empty-history">Your moves will appear here.</li></ol>
+          </section>
+        </aside>
+      </section>
+
+      <section class="learning-grid">
+        <section class="panel learning-panel">
+          <div class="panel-heading">
+            <div><div class="section-kicker">GUIDED PRACTICE</div><h2>Step-by-step learning mode</h2><p class="panel-description">Explore the optimal recursive solution on a separate practice board. Your challenge clock keeps running.</p></div>
+            <span class="learning-chip">LEARN</span>
+          </div>
+          <div class="learning-layout">
+            <div class="learning-board-wrap">
+              <div class="learning-step-line"><strong id="learning-step-label">Step 0 of 7</strong><span id="learning-step-caption">Initial configuration</span></div>
+              <div class="peg-stage learning-board" id="learning-board" aria-label="Learning mode board">
+                <div class="peg-column learning-peg"><span class="peg-visual"><span class="peg-rod"></span><span class="disk-stack" id="learning-stack-0"></span></span><span class="peg-base"></span><span class="peg-name">Peg A</span></div>
+                <div class="peg-column learning-peg"><span class="peg-visual"><span class="peg-rod"></span><span class="disk-stack" id="learning-stack-1"></span></span><span class="peg-base"></span><span class="peg-name">Peg B</span></div>
+                <div class="peg-column learning-peg"><span class="peg-visual"><span class="peg-rod"></span><span class="disk-stack" id="learning-stack-2"></span></span><span class="peg-base"></span><span class="peg-name">Peg C</span></div>
+              </div>
+              <div class="learning-controls">
+                <button class="button button-secondary" id="previous-step" type="button">← Previous</button>
+                <button class="button button-primary" id="autoplay-button" type="button">▶ Autoplay</button>
+                <button class="button button-secondary" id="pause-button" type="button" disabled>Ⅱ Pause</button>
+                <button class="button button-secondary" id="next-step" type="button">Next →</button>
+              </div>
+            </div>
+            <div class="learning-explainer">
+              <div class="explanation-card active-explanation"><span class="explanation-number">01</span><div><strong>Break it down</strong><p>Move the top <em>n − 1</em> disks to the spare peg, move the largest disk to the target, then move the <em>n − 1</em> disks onto it.</p></div></div>
+              <div class="explanation-card"><span class="explanation-number">02</span><div><strong>Follow the stack rule</strong><p>Each peg is a LIFO stack. The top disk is the only disk that can be popped and moved.</p></div></div>
+              <div class="explanation-card"><span class="explanation-number">03</span><div><strong>Reach the minimum</strong><p>The recurrence is <code>T(n) = 2T(n − 1) + 1</code>, giving <code>2<sup>n</sup> − 1</code> moves.</p></div></div>
+              <div class="current-move-card" id="current-move-card"><span class="current-move-label">CURRENT STEP</span><strong id="current-move-text">Press Next or Autoplay to begin.</strong></div>
+            </div>
+          </div>
+          <div class="solution-list-wrap"><div class="solution-list-heading"><strong>Optimal move sequence</strong><span id="solution-count">7 moves</span></div><ol id="solution-list" class="solution-list"></ol></div>
+        </section>
+      </section>
+
+      <section class="theory-grid" aria-label="Computer science concepts">
+        <article class="panel theory-card"><div class="theory-icon green-icon">↔</div><div class="section-kicker">ABSTRACT DATA TYPE</div><h3>Stacks &amp; LIFO</h3><p>Each peg behaves as a stack: <code>push()</code> adds a disk to the top, <code>pop()</code> removes the top disk, and <code>peek()</code> inspects it without removal.</p><div class="theory-foot">Each primitive stack operation runs in <strong>O(1)</strong> time.</div></article>
+        <article class="panel theory-card"><div class="theory-icon purple-icon">ƒ</div><div class="section-kicker">RECURSIVE THINKING</div><h3>Sub-problem decomposition</h3><p>To move <em>n</em> disks, solve the smaller <em>n − 1</em> disk problem twice, with one move of the largest disk between them.</p><div class="theory-foot">Recurrence: <strong>T(n) = 2T(n − 1) + 1</strong></div></article>
+        <article class="panel theory-card"><div class="theory-icon red-icon">2ⁿ</div><div class="section-kicker">ALGORITHM ANALYSIS</div><h3>Exponential growth</h3><p>The minimum number of moves is <code>2<sup>n</sup> − 1</code>. The recursive solver therefore takes exponential time.</p><div class="complexity-row"><span>3 disks <strong>7</strong></span><span>4 disks <strong>15</strong></span><span>5 disks <strong>31</strong></span></div></article>
+      </section>
+
+      <footer class="footer"><span>DSA LAB · Tower of Hanoi</span><span>Learn the structure. Understand the algorithm. Solve the puzzle.</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="summary-modal" hidden role="dialog" aria-modal="true" aria-labelledby="summary-title">
+    <section class="summary-modal">
+      <div class="summary-emblem">⌛</div>
+      <div class="section-kicker">CHALLENGE FINISHED</div>
+      <h2 id="summary-title">Time’s up!</h2>
+      <p class="summary-intro">Your 20-minute challenge has ended. Here is your final performance summary.</p>
+      <div class="summary-grid">
+        <div><strong id="summary-puzzles">0</strong><span>Puzzles completed</span></div>
+        <div><strong id="summary-levels">0</strong><span>Difficulty levels cleared</span></div>
+        <div><strong id="summary-moves">0</strong><span>Total moves executed</span></div>
+        <div><strong id="summary-hints">0</strong><span>Total hints utilized</span></div>
+      </div>
+      <button class="button button-primary summary-close" id="summary-close" type="button">View final results</button>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

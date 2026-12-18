@@ -1,0 +1,107 @@
+[
+  {
+    "test": "Initial 3-disk render",
+    "result": "PASS",
+    "detail": ""
+  },
+  {
+    "test": "Challenge starts on button click",
+    "result": "PASS",
+    "detail": ""
+  },
+  {
+    "test": "TC-01 empty source peg",
+    "result": "PASS",
+    "detail": "Peg B is empty. Source peg contains no disks."
+  },
+  {
+    "test": "TC-02 larger disk on smaller disk blocked",
+    "result": "PASS",
+    "detail": "Illegal move: Disk 3 cannot be placed on smaller Disk 1."
+  },
+  {
+    "test": "Restart resets only the current puzzle",
+    "result": "PASS",
+    "detail": "timer=19:59->19:59"
+  },
+  {
+    "test": "TC-04 undo after five moves",
+    "result": "PASS",
+    "detail": "moves=4, pegs=[[], [2, 1], [3]]"
+  },
+  {
+    "test": "Hint finds a legal route from a non-initial state",
+    "result": "PASS",
+    "detail": ""
+  },
+  {
+    "test": "Difficulty change preserves global timer",
+    "result": "PASS",
+    "detail": "19:59->19:57"
+  },
+  {
+    "test": "TC-05 walkthrough autoplay and pause do not stop clock",
+    "result": "PASS",
+    "detail": "Step 1 of 15, 19:57->19:56"
+  },
+  {
+    "test": "3-disk learning mode has exact 7-step solution",
+    "result": "PASS",
+    "detail": ""
+  },
+  {
+    "test": "5-disk mode has 31-move minimum and distinct disks",
+    "result": "PASS",
+    "detail": ""
+  },
+  {
+    "test": "Mobile responsive layout has no horizontal overflow",
+    "result": "PASS",
+    "detail": "body scrollWidth=390, clientWidth=390"
+  },
+  {
+    "test": "3/4/5 disk levels solved at mathematical minimum",
+    "result": "PASS",
+    "detail": "{\"diskCount\": 5, \"moveCount\": 31, \"totalMovesExecuted\": 53, \"totalHints\": 0, \"puzzlesCompleted\": 3, \"completedDifficulties\": [3, 4, 5], \"challengeStarted\": true, \"challengeEnded\": false, \"remainingMs\": 1199987, \"pegs\": [[], [], [5, 4, 3, 2, 1]]}"
+  },
+  {
+    "test": "Recursive solver UI has no runtime errors",
+    "result": "PASS",
+    "detail": ""
+  },
+  {
+    "test": "Five-minute and one-minute visual alerts",
+    "result": "PASS",
+    "detail": "5m=Five minutes remaining. Review your next moves and keep your solution on track.; 1m=Final minute! The challenge will end at 00:00. Finish your current move carefully."
+  },
+  {
+    "test": "00:00 ends gameplay after warning thresholds",
+    "result": "PASS",
+    "detail": ""
+  },
+  {
+    "test": "Timer warning page has no runtime errors",
+    "result": "PASS",
+    "detail": ""
+  },
+  {
+    "test": "TC-03 timeout locks gameplay and displays final summary",
+    "result": "PASS",
+    "detail": "00:00"
+  },
+  {
+    "test": "Final summary modal can be dismissed",
+    "result": "PASS",
+    "detail": ""
+  },
+  {
+    "test": "Accelerated timer page has no runtime errors",
+    "result": "PASS",
+    "detail": ""
+  },
+  {
+    "test": "Main gameplay page has no JavaScript runtime errors",
+    "result": "PASS",
+    "detail": ""
+  }
+]
